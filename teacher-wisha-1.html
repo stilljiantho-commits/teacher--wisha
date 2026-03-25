@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Teacher Wisha 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blush: #faeaea;
+  --rose: #e8a0a0;
+  --deep-rose: #c97a7a;
+  --mauve: #d9b0c0;
+  --sage: #c2d4c4;
+  --cream: #fdf6f0;
+  --warm-white: #fffcf9;
+  --text: #3d2b2b;
+  --text-mid: #7a5a5a;
+  --text-light: #b08888;
+  --gold: #d4a96a;
+  --petal1: #f9d0d0;
+  --petal2: #f5c2d8;
+  --petal3: #e8d5f0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── FLOATING PETALS ── */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -40px;
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(110vh) rotate(540deg) scale(0.6); opacity: 0; }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(232,160,160,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(217,176,192,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(194,212,196,0.12) 0%, transparent 50%);
+}
+
+.hero-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--deep-rose);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.2s ease forwards;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--text);
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s ease forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--deep-rose);
+  display: block;
+}
+
+.hero-flower {
+  font-size: 2.8rem;
+  margin: 24px 0;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s ease forwards;
+  filter: drop-shadow(0 4px 12px rgba(232,160,160,0.4));
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-mid);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s ease forwards;
+  margin-bottom: 40px;
+}
+
+.scroll-cue {
+  opacity: 0;
+  animation: fadeUp 0.9s 1.2s ease forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.scroll-cue:hover { color: var(--deep-rose); }
+.scroll-arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--rose), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* ── PHOTO SECTION ── */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 80px 24px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.photo-slot {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--blush), var(--petal2));
+  border: 2px dashed var(--rose);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+.photo-slot:hover {
+  border-color: var(--deep-rose);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(201,122,122,0.2);
+}
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.photo-slot .slot-icon { font-size: 1.8rem; pointer-events: none; }
+.photo-slot .slot-text {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  text-align: center;
+  pointer-events: none;
+}
+.photo-slot .remove-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  border-radius: 50%;
+  width: 24px; height: 24px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--deep-rose);
+  font-weight: 700;
+  z-index: 2;
+}
+.photo-slot:hover .remove-btn { display: flex; }
+input[type="file"] { display: none; }
+
+.photo-note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+/* ── DIVIDER ── */
+.floral-divider {
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.5em;
+  color: var(--rose);
+  opacity: 0.6;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* ── LETTER SECTION ── */
+.letter-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.letter-card {
+  background: var(--warm-white);
+  border-radius: 28px;
+  padding: clamp(32px, 6vw, 56px);
+  box-shadow:
+    0 2px 4px rgba(201,122,122,0.04),
+    0 8px 32px rgba(201,122,122,0.10),
+    0 0 0 1px rgba(232,160,160,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(to right, var(--petal1), var(--rose), var(--mauve), var(--sage));
+}
+
+.letter-card::after {
+  content: '🌸';
+  position: absolute;
+  bottom: 20px; right: 24px;
+  font-size: 5rem;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.letter-opening {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  color: var(--deep-rose);
+  margin-bottom: 28px;
+}
+
+.letter-body {
+  font-size: clamp(0.92rem, 2.2vw, 1.02rem);
+  font-weight: 300;
+  line-height: 2;
+  color: var(--text-mid);
+}
+
+.letter-body p {
+  margin-bottom: 22px;
+}
+
+.letter-body .bisaya {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05em;
+  color: var(--deep-rose);
+}
+
+.letter-closing {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(232,160,160,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.closing-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+.closing-text strong {
+  display: block;
+  font-size: 1.2rem;
+  font-style: normal;
+  color: var(--text);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.grad-badge {
+  background: linear-gradient(135deg, var(--rose), var(--mauve));
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(201,122,122,0.3);
+}
+
+/* ── FOOTER ── */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 24px 60px;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+}
+.footer span { color: var(--rose); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals" id="petals"></div>
+
+<!-- Hidden file input -->
+<input type="file" id="fileInput" accept="image/*">
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">A Graduation Gift — With Love</p>
+  <h1 class="hero-title">
+    For Teacher
+    <em>Wisha</em>
+  </h1>
+  <div class="hero-flower">🌸</div>
+  <p class="hero-sub">3I's · Inquiry, Investigation & Immersion · Class of 2026</p>
+  <div class="scroll-cue" onclick="document.getElementById('photos').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll down</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="section" id="photos">
+  <p class="section-label reveal">📷 Our Memories Together</p>
+  <div class="photos-grid reveal" id="photosGrid">
+    <div class="photo-slot" onclick="openUpload(0)" id="slot-0">
+      <span class="slot-icon">🌸</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 0)">✕</button>
+    </div>
+    <div class="photo-slot" onclick="openUpload(1)" id="slot-1">
+      <span class="slot-icon">📸</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 1)">✕</button>
+    </div>
+    <div class="photo-slot" onclick="openUpload(2)" id="slot-2">
+      <span class="slot-icon">🌸</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 2)">✕</button>
+    </div>
+    <div class="photo-slot" onclick="openUpload(3)" id="slot-3">
+      <span class="slot-icon">💐</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 3)">✕</button>
+    </div>
+    <div class="photo-slot" onclick="openUpload(4)" id="slot-4">
+      <span class="slot-icon">📸</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 4)">✕</button>
+    </div>
+    <div class="photo-slot" onclick="openUpload(5)" id="slot-5">
+      <span class="slot-icon">🌸</span>
+      <span class="slot-text">Add Photo</span>
+      <button class="remove-btn" onclick="removePhoto(event, 5)">✕</button>
+    </div>
+  </div>
+  <p class="photo-note reveal">Tap any slot to add a photo 🌸</p>
+  <div class="floral-divider reveal">✿ ✾ ✿</div>
+</section>
+
+<!-- LETTER -->
+<div class="letter-wrap" id="letter">
+  <div class="letter-card reveal">
+    <p class="letter-opening">Dear Teacher Wisha,</p>
+    <div class="letter-body">
+      <p>
+        I am not sure I have the right words, but I will try my best.
+      </p>
+      <p>
+        You were not just our teacher. You were our adviser, our guide, and one of the people who made us believe that we could actually do this. There were so many moments we wanted to give up. Moments where we felt like we were not enough. But you were always there. You stayed late for us, you pushed us, and you never once made us feel like we were a burden.
+      </p>
+      <p class="bisaya">
+        Nahinumdom mi sa mga adlaw nga lisod kaayo.
+      </p>
+      <p>
+        But every time things got heavy, you were the one who reminded us to keep going. You believed in our work even when we did not believe in it ourselves. Because of you, we learned that showing up and not giving up matters more than being perfect.
+      </p>
+      <p>
+        Now that we are graduating, we want you to know that this is yours too. Every late night, every revision, every moment you chose to stay for us — it all led here.
+      </p>
+      <p class="bisaya">
+        Salamat kaayo, Teacher Wisha.
+      </p>
+      <p>
+        Not just for teaching us about 3I's, but for teaching us about strength, patience, and what it truly means to care for your students. We will carry you with us wherever we go.
+      </p>
+    </div>
+    <div class="letter-closing">
+      <div class="closing-text">
+        With all our gratitude,
+        <strong>Your Students 🌸</strong>
+      </div>
+      <span class="grad-badge">Class of 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Made with <span>♥</span> for Teacher Wisha &nbsp;·&nbsp; Graduation 2026
+</footer>
+
+<script>
+// ── PETALS ──
+const petalColors = ['#f9d0d0','#f5c2d8','#e8d5f0','#fde8e8','#fadadd','#e8c4d4'];
+const petalContainer = document.getElementById('petals');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const size = Math.random() * 14 + 8;
+  p.style.cssText = `
+    width:${size}px; height:${size * 0.7}px;
+    background:${petalColors[Math.floor(Math.random() * petalColors.length)]};
+    left:${Math.random() * 100}%;
+    animation-duration:${Math.random() * 10 + 8}s;
+    animation-delay:${Math.random() * 12}s;
+    transform:rotate(${Math.random()*360}deg);
+  `;
+  petalContainer.appendChild(p);
+}
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── PHOTO UPLOAD ──
+let activeSlot = null;
+const fileInput = document.getElementById('fileInput');
+
+function openUpload(index) {
+  const slot = document.getElementById('slot-' + index);
+  if (slot.querySelector('img')) return;
+  activeSlot = index;
+  fileInput.click();
+}
+
+fileInput.addEventListener('change', function () {
+  if (!this.files[0] || activeSlot === null) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    const slot = document.getElementById('slot-' + activeSlot);
+    slot.querySelectorAll('.slot-icon, .slot-text').forEach(el => el.style.display = 'none');
+    const img = document.createElement('img');
+    img.src = e.target.result;
+    slot.insertBefore(img, slot.querySelector('.remove-btn'));
+  };
+  reader.readAsDataURL(this.files[0]);
+  this.value = '';
+  activeSlot = null;
+});
+
+function removePhoto(e, index) {
+  e.stopPropagation();
+  const slot = document.getElementById('slot-' + index);
+  const img = slot.querySelector('img');
+  if (img) img.remove();
+  slot.querySelectorAll('.slot-icon, .slot-text').forEach(el => el.style.display = '');
+}
+</script>
+</body>
+</html>
